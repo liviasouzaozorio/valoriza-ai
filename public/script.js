@@ -1160,108 +1160,110 @@
             const validCategories = Array.isArray(categorias)
                 ? categorias.filter(category => category && typeof category.nome === 'string' &&
                     nullableFiniteNumber(category.valor) !== null && Number(category.valor) > 0)
+                    .sort((a, b) => Number(b.valor) - Number(a.valor))
                 : [];
             if (total === null || total <= 0 || !validCategories.length) {
                 const message = total === null || total <= 0
                     ? 'O custo total desta versão não está disponível para análise.'
                     : 'O custo total está registrado, mas a composição por categoria não está disponível.';
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <p class="empty-state-desc">${message}</p>
-                    </div>`;
+                container.innerHTML = `<div class="empty-state"><p class="empty-state-desc">${message}</p></div>`;
                 return;
             }
 
-            const colors = ['#3986D8', '#55D6A0', '#F59E0B', '#A8B5C7'];
-            const maxVal = Math.max(...validCategories.map(c => Number(c.valor)), 1);
+            const colors = ['#3986D8', '#55D6A0', '#F59E0B', '#A8B5C7', '#A78BFA', '#E879A9'];
+            const radius = 62, stroke = 18, circumference = 2 * Math.PI * radius;
+            let offset = 0;
+            const segments = validCategories.map((category, index) => {
+                const pct = Math.max(0, Number(category.valor) / total);
+                const dash = pct * circumference;
+                const segment = `<circle class="analysis-donut-segment" cx="90" cy="90" r="${radius}" fill="none" stroke="${colors[index % colors.length]}" stroke-width="${stroke}" stroke-dasharray="${dash} ${circumference-dash}" stroke-dashoffset="-${offset}" transform="rotate(-90 90 90)" />`;
+                offset += dash;
+                return segment;
+            }).join('');
 
             container.innerHTML = `
-                <div style="display:flex;flex-direction:column;gap:14px;">
-                    ${validCategories.map((cat, idx) => {
-                        const pct = (Number(cat.valor) / total) * 100;
-                        const barW = Math.max(4, (Number(cat.valor) / maxVal) * 100);
-                        const color = colors[idx % colors.length];
-                        return `
-                            <div>
-                                <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:16.9px;">
-                                    <span style="color:var(--color-cloud);font-weight:500;">${Formatter.escapeHtml(cat.nome)}</span>
-                                    <span class="mono" style="color:var(--color-silver);">${Formatter.brl(cat.valor)} (${Formatter.percent(pct)})</span>
+                <div class="analysis-cost-breakdown">
+                    <div class="analysis-cost-donut-wrap">
+                        <svg class="analysis-cost-donut" viewBox="0 0 180 180" role="img" aria-label="Composição de custos por categoria">
+                            <circle cx="90" cy="90" r="${radius}" fill="none" stroke="rgba(168,181,199,.12)" stroke-width="${stroke}" />
+                            ${segments}
+                            <text x="90" y="82" text-anchor="middle" class="analysis-donut-total-label">Custo total</text>
+                            <text x="90" y="103" text-anchor="middle" class="analysis-donut-total-value">${Formatter.brl(total)}</text>
+                        </svg>
+                    </div>
+                    <div class="analysis-cost-legend">
+                        ${validCategories.map((category,index) => {
+                            const pct = Number(category.valor) / total * 100;
+                            return `
+                                <div class="analysis-cost-legend-row">
+                                    <span class="analysis-cost-legend-dot" style="background:${colors[index % colors.length]}"></span>
+                                    <div class="analysis-cost-legend-copy">
+                                        <span class="analysis-cost-legend-name">${Formatter.escapeHtml(category.nome)}</span>
+                                        <span class="analysis-cost-legend-detail">${Formatter.brl(category.valor)} · ${Formatter.percent(pct)}</span>
+                                    </div>
                                 </div>
-                                <div style="height:10px;border-radius:999px;background:var(--color-midnight);overflow:hidden;border:var(--border-hairline);">
-                                    <div class="chart-bar-anim" style="width:${barW}%;height:100%;background:${color};border-radius:999px;"></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('')}
+                            `;
+                        }).join('')}
+                    </div>
                 </div>
+                <p class="analysis-cost-breakdown-note">Participação de cada categoria no custo total desta versão.</p>
             `;
         },
 
         renderPlannedMarginChart(container, pricings, targetMargin) {
-            // Seleciona a última versão de cada item; margem ausente não herda valor antigo.
+            // Mantém a última versão de cada item e não infere margens ausentes.
             const latestByItem = new Map();
             [...pricings].sort((a, b) => new Date(a.criadoEm) - new Date(b.criadoEm)).forEach(p => {
                 latestByItem.set(getPricingItemKey(p), p);
             });
-            const rows = Array.from(latestByItem.values())
-                .filter(p => {
-                    const margin = nullableFiniteNumber(p.margemPlanejada);
-                    return margin !== null && margin >= 0 && margin < 100;
-                })
-                .slice(-6);
+            const rows = Array.from(latestByItem.values()).slice(-6).map(p => ({
+                pricing: p,
+                gross: getGrossMargin(p).percent,
+                planned: nullableFiniteNumber(p.margemPlanejada)
+            })).filter(row => (row.gross !== null && row.gross >= 0 && row.gross < 100) ||
+                (row.planned !== null && row.planned >= 0 && row.planned < 100));
             if (!rows.length) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <p class="empty-state-desc">Nenhuma margem planejada válida disponível nas últimas versões dos itens ativos. Registros antigos sem informação suficiente aparecem como indisponíveis.</p>
-                    </div>`;
+                container.innerHTML = `<div class="empty-state"><p class="empty-state-desc">Não há margens válidas disponíveis nas últimas versões dos itens ativos.</p></div>`;
                 return;
             }
-
             const parsedTarget = nullableFiniteNumber(targetMargin);
             const hasTarget = parsedTarget !== null && parsedTarget >= 0 && parsedTarget < 100;
-            if (!hasTarget) {
-                container.innerHTML = `
-                    <div style="display:flex;flex-direction:column;gap:12px;">
-                        ${rows.map(r => `
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:var(--border-hairline);">
-                                <span style="color:var(--color-cloud);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${Formatter.escapeHtml(r.itemNome)}</span>
-                                <strong class="mono" style="color:var(--color-blue);white-space:nowrap;">${Formatter.percent(r.margemPlanejada)}</strong>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <p class="chart-legend">Valores informativos, sem barra de progresso porque não existe uma meta definida para servir de referência.</p>
-                `;
-                return;
-            }
-
-            const maxMargin = Math.max(parsedTarget, ...rows.map(r => Number(r.margemPlanejada)), 1);
             container.innerHTML = `
-                <div style="display:flex;flex-direction:column;gap:14px;">
-                    ${rows.map(r => {
-                        const belowTarget = Number(r.margemPlanejada) < parsedTarget;
-                        const color = belowTarget ? 'var(--color-warning)' : 'var(--color-emerald)';
-                        const barW = Math.min(100, Math.max(0, (r.margemPlanejada / maxMargin) * 100));
-                        const targetPos = Math.min(100, (parsedTarget / maxMargin) * 100);
+                <div class="analysis-margin-comparison">
+                    <div class="analysis-margin-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+                    ${rows.map(row => {
+                        const p=row.pricing;
+                        const grossValid=row.gross !== null && row.gross >= 0 && row.gross < 100;
+                        const plannedValid=row.planned !== null && row.planned >= 0 && row.planned < 100;
+                        const grossW=grossValid ? row.gross : 0;
+                        const plannedW=plannedValid ? row.planned : 0;
                         return `
-                            <div>
-                                <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:16.9px;">
-                                    <span style="color:var(--color-cloud);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${Formatter.escapeHtml(r.itemNome)}</span>
-                                    <span class="mono" style="color:${color};font-weight:600;">${Formatter.percent(r.margemPlanejada)} · ${belowTarget ? 'Abaixo da meta' : 'Na meta ou acima'}</span>
+                            <div class="analysis-margin-row">
+                                <div class="analysis-margin-item-name">${Formatter.escapeHtml(p.itemNome)}</div>
+                                <div class="analysis-margin-series">
+                                    <div class="analysis-margin-series-label"><span>Bruta</span><strong>${grossValid ? Formatter.percent(row.gross) : '—'}</strong></div>
+                                    <div class="analysis-margin-track"><div class="analysis-margin-fill analysis-margin-fill-gross" style="width:${grossW}%"></div></div>
                                 </div>
-                                <div style="position:relative;height:10px;border-radius:999px;background:var(--color-midnight);border:var(--border-hairline);">
-                                    <div class="chart-bar-anim" style="width:${barW}%;height:100%;background:${color};border-radius:999px;"></div>
-                                    <div title="Meta: ${Formatter.percent(parsedTarget, 0)}" style="position:absolute;top:-3px;bottom:-3px;left:${targetPos}%;width:2px;background:var(--color-cloud);opacity:0.75;"></div>
+                                <div class="analysis-margin-series">
+                                    <div class="analysis-margin-series-label"><span>Planejada</span><strong>${plannedValid ? Formatter.percent(row.planned) : '—'}</strong></div>
+                                    <div class="analysis-margin-track">
+                                        <div class="analysis-margin-fill analysis-margin-fill-planned" style="width:${plannedW}%"></div>
+                                        ${hasTarget ? `<span class="analysis-margin-target" style="left:${parsedTarget}%"></span>` : ''}
+                                    </div>
                                 </div>
                             </div>
                         `;
                     }).join('')}
                 </div>
-                <div class="chart-legend">
-                    <span class="chart-legend-entry"><span class="legend-swatch" style="background:#55D6A0"></span> Margem planejada dentro ou acima da meta</span>
-                    <span class="chart-legend-entry"><span class="legend-swatch" style="background:#F59E0B"></span> Abaixo da meta (${Formatter.percent(parsedTarget, 0)})</span>
+                <div class="chart-legend analysis-margin-legend">
+                    <span class="chart-legend-entry"><span class="legend-swatch" style="background:#55D6A0"></span> Margem bruta</span>
+                    <span class="chart-legend-entry"><span class="legend-swatch" style="background:#3986D8"></span> Margem planejada</span>
+                    ${hasTarget ? `<span class="chart-legend-entry"><span class="analysis-margin-target-legend"></span> Meta ${Formatter.percent(parsedTarget,0)}</span>` : '<span class="chart-legend-entry">Sem meta definida; comparação informativa.</span>'}
                 </div>
+                <p class="analysis-margin-note">Escala de 0% a 100%. Margem bruta é calculada sobre o preço antes das despesas variáveis; margem planejada é o valor configurado no cálculo.</p>
             `;
-        }
+        },
+
     };
 
     /* =========================================================================
