@@ -4137,3 +4137,109 @@ h1, h2, h3, h4 {
     min-height: auto;
   }
 }
+
+
+/* BLOCO 4.3 — Auditoria visual: contraste em Análises, tooltip, Perfil e Nilo */
+#main-viewport[data-view="analises"] .analysis-summary-label,
+#main-viewport[data-view="analises"] .analysis-summary-caption {
+  color: #CBD5E1 !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="analises"] .analysis-summary-card .analysis-summary-label {
+  color: #F1F5F9 !important;
+}
+#main-viewport[data-view="analises"] .analysis-margin-item-name,
+#main-viewport[data-view="analises"] .analysis-margin-series-label strong {
+  color: #19263A !important;
+}
+#main-viewport[data-view="analises"] .analysis-margin-series-label,
+#main-viewport[data-view="analises"] .analysis-margin-scale {
+  color: #64748B !important;
+}
+#main-viewport[data-view="analises"] .analysis-history-table th {
+  color: #CBD5E1 !important;
+}
+#main-viewport[data-view="analises"] .analysis-history-table td,
+#main-viewport[data-view="analises"] .analysis-history-table td.num,
+#main-viewport[data-view="analises"] .analysis-history-item,
+#main-viewport[data-view="analises"] .analysis-history-version {
+  color: #19263A !important;
+}
+#main-viewport[data-view="analises"] .analysis-history-table .analysis-history-latest td {
+  color: #19263A !important;
+}
+#main-viewport[data-view="analises"] .analysis-history-version {
+  background: #EAF2FC;
+}
+#main-viewport[data-view="analises"] .analysis-history-table td {
+  font-size: 14px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="analises"] .analysis-history-table td.num {
+  color: #334155 !important;
+}
+#main-viewport[data-view="analises"] .analysis-summary-card {
+  color: #F1F5F9;
+}
+#main-viewport[data-view="simulacao"] label.field-label,
+#main-viewport[data-view="precificacao"] #wiz-step-container label.field-label,
+#main-viewport[data-view="negocio"] label.field-label {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+#main-viewport[data-view="simulacao"] label.field-label > span:first-child,
+#main-viewport[data-view="precificacao"] #wiz-step-container label.field-label > span:first-child,
+#main-viewport[data-view="negocio"] label.field-label > span:first-child {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+#main-viewport[data-view="simulacao"] label.field-label .field-info,
+#main-viewport[data-view="precificacao"] #wiz-step-container label.field-label .field-info,
+#main-viewport[data-view="negocio"] label.field-label .field-info {
+  flex: 0 0 16px;
+  margin-top: 2px;
+}
+.field-info::after {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  width: min(320px, calc(100vw - 40px)) !important;
+  max-width: min(320px, calc(100vw - 40px)) !important;
+  padding: 12px 14px !important;
+}
+#main-viewport[data-view="negocio"] .field-label,
+#main-viewport[data-view="negocio"] .field-input,
+#main-viewport[data-view="negocio"] .field-select,
+#main-viewport[data-view="negocio"] .field-textarea {
+  font-size: 15px !important;
+}
+#main-viewport[data-view="negocio"] .field-label {
+  line-height: 1.5;
+}
+#main-viewport[data-view="negocio"] .field-input,
+#main-viewport[data-view="negocio"] .field-select,
+#main-viewport[data-view="negocio"] .field-textarea {
+  min-height: 46px;
+}
+.nilo-help-bubble {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+.nilo-help-bubble strong {
+  font-size: inherit;
+}
+@media (max-width: 680px) {
+  #main-viewport[data-view="analises"] .analysis-history-table td,
+  #main-viewport[data-view="analises"] .analysis-history-table td.num {
+    font-size: 13px;
+  }
+  #main-viewport[data-view="negocio"] .field-label,
+  #main-viewport[data-view="negocio"] .field-input,
+  #main-viewport[data-view="negocio"] .field-select,
+  #main-viewport[data-view="negocio"] .field-textarea {
+    font-size: 14px !important;
+  }
+}
