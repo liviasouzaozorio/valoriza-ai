@@ -4258,3 +4258,13 @@ h1, h2, h3, h4 {
 #main-viewport[data-view="analises"] .analysis-cost-breakdown-note {
   color: #64748B !important;
 }
+
+
+/* Correção pontual: valor numérico do custo total no centro do gráfico */
+#main-viewport[data-view="analises"] .analysis-donut-total-value {
+  fill: #19263A !important;
+  color: #19263A !important;
+}
+#main-viewport[data-view="analises"] .analysis-donut-total-label {
+  fill: #64748B !important;
+}
