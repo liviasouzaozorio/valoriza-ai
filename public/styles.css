@@ -3533,3 +3533,144 @@ h1, h2, h3, h4 {
     width: 100% !important;
   }
 }
+
+
+/* BLOCO 3.2 — Assistente de precificação e Simulação rápida */
+#main-viewport[data-view="precificacao"] .wizard-stepper {
+  gap: 10px;
+  margin-bottom: 24px;
+}
+#main-viewport[data-view="precificacao"] .wizard-step {
+  min-height: 66px;
+  padding: 12px 14px;
+  color: var(--text-secondary);
+  background: #F8FAFC;
+  border: 1px solid #D8E1EB;
+  border-radius: 12px;
+}
+#main-viewport[data-view="precificacao"] .wizard-step-label {
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  font-weight: var(--font-weight-medium);
+}
+#main-viewport[data-view="precificacao"] .wizard-step.active {
+  color: var(--text-primary);
+  background: #EAF2FC;
+  border-color: #3986D8;
+}
+#main-viewport[data-view="precificacao"] .wizard-step.completed {
+  color: #166B50;
+  background: #ECFDF5;
+  border-color: #A7DCC7;
+}
+#main-viewport[data-view="precificacao"] .wizard-step-num {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+#main-viewport[data-view="precificacao"] .wizard-step.active .wizard-step-num {
+  background: #3986D8;
+  color: #FFFFFF;
+}
+#main-viewport[data-view="precificacao"] .wizard-step.completed .wizard-step-num {
+  background: #16845D;
+  color: #FFFFFF;
+}
+#main-viewport[data-view="precificacao"] #wiz-step-container,
+#main-viewport[data-view="precificacao"] #wiz-step-container .surface-card {
+  color: var(--text-primary);
+}
+#main-viewport[data-view="precificacao"] #wiz-step-container .card-subtitle,
+#main-viewport[data-view="precificacao"] #wiz-step-container .field-help,
+#main-viewport[data-view="precificacao"] #wiz-step-container .empty-state-desc {
+  color: var(--text-secondary);
+}
+#main-viewport[data-view="precificacao"] #wiz-step-container .field-label {
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+#main-viewport[data-view="precificacao"] #wiz-step-container .field-input,
+#main-viewport[data-view="precificacao"] #wiz-step-container .field-select,
+#main-viewport[data-view="precificacao"] #wiz-step-container .field-textarea {
+  color: var(--text-primary);
+  min-height: 44px;
+}
+#main-viewport[data-view="precificacao"] #wiz-step-container .wizard-footer {
+  gap: 12px;
+  margin-top: 24px;
+}
+#main-viewport[data-view="precificacao"] .notice-bar {
+  color: var(--text-primary);
+}
+#main-viewport[data-view="precificacao"] .notice-bar-sub {
+  color: var(--text-secondary);
+}
+
+#main-viewport[data-view="simulacao"] .surface-card {
+  color: var(--text-primary);
+}
+#main-viewport[data-view="simulacao"] .card-subtitle,
+#main-viewport[data-view="simulacao"] .simulation-result-explainer {
+  color: var(--text-secondary);
+}
+#main-viewport[data-view="simulacao"] .field-label,
+#main-viewport[data-view="simulacao"] .simulation-result-details .kv-key {
+  color: var(--text-primary);
+}
+#main-viewport[data-view="simulacao"] .field-input,
+#main-viewport[data-view="simulacao"] .field-select {
+  color: var(--text-primary);
+  min-height: 44px;
+}
+#main-viewport[data-view="simulacao"] .simulation-result-content .mono {
+  color: #16845D !important;
+  font-size: clamp(28px, 4vw, 40px) !important;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#main-viewport[data-view="simulacao"] .simulation-result-content > div:first-child > div[style*="color:var(--color-silver)"] {
+  color: var(--text-secondary) !important;
+  font-size: var(--font-size-sm) !important;
+}
+#main-viewport[data-view="simulacao"] .simulation-result-details .kv-val {
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+#main-viewport[data-view="simulacao"] .simulation-result-details .kv-val[style*="color:var(--color-warning)"] {
+  color: #B45309 !important;
+}
+#main-viewport[data-view="simulacao"] .simulation-result-details .kv-val[style*="color:var(--color-emerald)"] {
+  color: #16845D !important;
+}
+#main-viewport[data-view="simulacao"] #sim-result-panel .empty-state {
+  min-height: 280px;
+}
+@media (max-width: 680px) {
+  #main-viewport[data-view="precificacao"] .wizard-stepper {
+    gap: 6px;
+  }
+  #main-viewport[data-view="precificacao"] .wizard-step {
+    min-height: 54px;
+    padding: 8px 6px;
+  }
+  #main-viewport[data-view="precificacao"] .wizard-step-label {
+    font-size: 12px;
+  }
+  #main-viewport[data-view="precificacao"] #wiz-step-container .wizard-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  #main-viewport[data-view="precificacao"] #wiz-step-container .wizard-footer .btn {
+    width: 100%;
+  }
+  #main-viewport[data-view="simulacao"] .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #main-viewport[data-view="simulacao"] .simulation-result-content {
+    flex-wrap: wrap;
+  }
+  #main-viewport[data-view="simulacao"] .simulation-result-details .kv-row {
+    gap: 8px;
+  }
+}
