@@ -3328,3 +3328,46 @@ body {
 #main-viewport[data-view="analises"] .analysis-evolution-note {
     max-width:75ch;
 }
+
+/* BLOCO 3 — Histórico de versões: legibilidade e navegação */
+#main-viewport[data-view="analises"] .analysis-history-intro {
+ display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px;
+ margin:0 0 12px; color:var(--text-secondary); font-size:12px; line-height:1.45;
+}
+#main-viewport[data-view="analises"] .analysis-history-wrap {
+ border:1px solid rgba(168,181,199,.12); border-radius:14px;
+ overscroll-behavior-x:contain; scrollbar-width:thin;
+}
+#main-viewport[data-view="analises"] .analysis-history-table {
+ min-width:940px; width:100%; border-collapse:separate; border-spacing:0;
+ font-size:13px;
+}
+#main-viewport[data-view="analises"] .analysis-history-table th {
+ padding:13px 15px; font-size:12px; letter-spacing:.015em;
+ background:rgba(25,38,58,.96); color:var(--text-secondary);
+ position:sticky; top:0; z-index:1;
+}
+#main-viewport[data-view="analises"] .analysis-history-table td {
+ padding:14px 15px; font-size:13px; white-space:nowrap;
+ font-variant-numeric:tabular-nums;
+}
+#main-viewport[data-view="analises"] .analysis-history-table td:first-child { white-space:normal; min-width:180px; }
+#main-viewport[data-view="analises"] .analysis-history-item {display:block; font-weight:550; line-height:1.4; }
+#main-viewport[data-view="analises"] .analysis-history-version {
+ display:inline-flex; margin-top:5px; padding:3px 7px; border-radius:7px;
+ color:#3986D8; background:rgba(57,134,216,.12); font-size:11px; font-weight:600;
+}
+#main-viewport[data-view="analises"] .analysis-history-table .analysis-history-latest td {
+ background:rgba(85,214,160,.045);
+}
+#main-viewport[data-view="analises"] .analysis-history-table .analysis-history-latest td:first-child {
+ box-shadow:inset 3px 0 0 #55D6A0;
+}
+#main-viewport[data-view="analises"] .analysis-history-table .analysis-history-latest:hover td {
+ background:rgba(85,214,160,.08);
+}
+#main-viewport[data-view="analises"] .analysis-history-table td.num {font-size:12px;}
+@media(max-width:680px){
+ #main-viewport[data-view="analises"] .analysis-history-intro {font-size:11px;}
+ #main-viewport[data-view="analises"] .analysis-history-table {min-width:880px;}
+}
