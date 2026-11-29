@@ -23,4 +23,33 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --border-hairline: 1px solid var(--border);
+
+  /* Typography system — ValorizAI */
+  --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+  --font-size-display: 32px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  --text-muted: #64748B;
+  --text-on-dark: #F1F5F9;
+  --text-secondary-on-dark: #A8B5C7;
+  --surface-dark: #19263A;
+  --surface-dark-elevated: #1F2F47;
+
 }
