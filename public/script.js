@@ -3042,7 +3042,31 @@
                 </div>
             </div>
 
-            <div class="grid-2" style="margin-bottom:20px;">
+            <section class="analysis-summary-grid" aria-label="Resumo da última precificação do escopo">
+                <article class="analysis-summary-card analysis-summary-cost">
+                    <span class="analysis-summary-label">Custo total</span>
+                    <strong class="analysis-summary-value">${Formatter.brl(latestFocus.custoTotal)}</strong>
+                    <span class="analysis-summary-caption">Última precificação do escopo</span>
+                </article>
+                <article class="analysis-summary-card analysis-summary-price">
+                    <span class="analysis-summary-label">Preço sugerido</span>
+                    <strong class="analysis-summary-value">${Formatter.brl(latestFocus.precoSugerido)}</strong>
+                    <span class="analysis-summary-caption">Preço calculado pelo motor</span>
+                </article>
+                <article class="analysis-summary-card analysis-summary-gross">
+                    <span class="analysis-summary-label">Margem bruta</span>
+                    <strong class="analysis-summary-value">${formatNullablePercent(getGrossMargin(latestFocus).percent)}</strong>
+                    <span class="analysis-summary-caption">Antes das despesas variáveis</span>
+                </article>
+                <article class="analysis-summary-card analysis-summary-planned">
+                    <span class="analysis-summary-label">Margem planejada</span>
+                    <strong class="analysis-summary-value">${formatNullablePercent(latestFocus.margemPlanejada)}</strong>
+                    <span class="analysis-summary-caption">Margem configurada na precificação</span>
+                </article>
+            </section>
+
+            <div class="analysis-charts-layout">
+            <div class="grid-2 analysis-primary-grid" style="margin-bottom:20px;">
                 <section class="surface-card pricing-result-metrics">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;">
                         <div>
@@ -3281,7 +3305,8 @@
                 <div class="notice-bar-text"><strong>Simulação não salva automaticamente:</strong> os resultados só entram no histórico se você decidir adicioná-los ao catálogo.</div>
             </div>
 
-            <div class="grid-2">
+            </div>
+            <div class="grid-2 analysis-secondary-grid">
                 <section class="surface-card">
                     <h2 class="card-title" style="margin-bottom:14px;">Parâmetros da hipótese</h2>
                     <p class="card-subtitle" style="margin-bottom:14px;">${Formatter.escapeHtml(sectorCfg.orientacaoCustos)} Na simulação rápida, são exibidos os principais campos de cada setor.</p>
@@ -3700,8 +3725,9 @@
         const evolutionItem = itemsWithPricing.find(item => item.id === evolutionSelectedId);
 
         body.innerHTML = `
-            <div class="surface-card" style="margin-bottom:20px;">
-                <div class="toolbar" style="margin-bottom:0;">
+            <section class="analysis-overview-shell" aria-label="Resumo da análise financeira">
+                <div class="analysis-scope-panel surface-card">
+                    <div class="toolbar" style="margin-bottom:0;">
                     <div class="toolbar-group">
                         <label for="ana-item-select" style="font-size:16.9px;font-weight:500;color:var(--color-silver);">Escopo geral:</label>
                         <select id="ana-item-select" class="field-select" style="width:auto;min-width:240px;">
@@ -3789,6 +3815,7 @@
                         </table>
                     </div>
                 </section>
+            </div>
             </div>
 
         `;
