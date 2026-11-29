@@ -3371,3 +3371,117 @@ body {
  #main-viewport[data-view="analises"] .analysis-history-intro {font-size:11px;}
  #main-viewport[data-view="analises"] .analysis-history-table {min-width:880px;}
 }
+
+
+/* --------------------------------------------------------------------------
+   ValorizAI — Design system foundation (Bloco 2)
+   Centralized typography and semantic text defaults. Page-specific layouts
+   and intentional dark surfaces remain for the page-level correction phase.
+   -------------------------------------------------------------------------- */
+:root {
+  font-size: 16px;
+}
+
+html {
+  color-scheme: light;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  color: var(--text-primary);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  line-height: var(--line-height-tight);
+}
+
+#main-viewport {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+#main-viewport .page-heading {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+}
+#main-viewport .page-display {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+}
+#main-viewport .page-subtitle,
+#main-viewport .card-subtitle,
+#main-viewport .field-help,
+#main-viewport .field-req,
+#main-viewport .field-error,
+#main-viewport .notice-bar-sub,
+#main-viewport .empty-state-desc,
+#main-viewport .table-description {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+#main-viewport .card-title,
+#main-viewport .modal-title,
+#main-viewport .insight-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+}
+#main-viewport .kpi-label,
+#main-viewport .field-label,
+#main-viewport .kv-key,
+#main-viewport .kv-val,
+#main-viewport .sector-option-title {
+  font-size: var(--font-size-sm);
+}
+#main-viewport .field-label {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+#main-viewport .field-input,
+#main-viewport .field-select,
+#main-viewport .field-textarea {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+}
+#main-viewport .btn {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+}
+#main-viewport .btn-sm {
+  font-size: var(--font-size-xs);
+}
+#main-viewport .data-table {
+  font-size: var(--font-size-sm);
+}
+#main-viewport .data-table th {
+  font-size: var(--font-size-xs);
+}
+#main-viewport .kpi-value {
+  font-size: 26px;
+}
+#main-viewport .kpi-meta {
+  font-size: var(--font-size-xs);
+}
+#main-viewport .status-label,
+#main-viewport .notice-bar-text {
+  font-size: var(--font-size-sm);
+}
+@media (max-width: 680px) {
+  #main-viewport .page-heading { font-size: 22px; }
+  #main-viewport .page-display { font-size: 28px; }
+  #main-viewport .field-input,
+  #main-viewport .field-select,
+  #main-viewport .field-textarea { font-size: 16px; }
+  #main-viewport .btn { font-size: 15px; }
+  #main-viewport .data-table { font-size: 13px; }
+}
