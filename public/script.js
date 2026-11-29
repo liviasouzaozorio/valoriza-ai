@@ -934,7 +934,7 @@
             }
 
             const width = Math.max(340, Math.min(920, container.clientWidth || 580));
-            const height = 310;
+            const height = 360;
             const pad = { top: 24, right: 24, bottom: 58, left: 78 };
             const innerW = width - pad.left - pad.right;
             const innerH = height - pad.top - pad.bottom;
