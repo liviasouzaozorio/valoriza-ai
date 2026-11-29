@@ -3916,3 +3916,140 @@ h1, h2, h3, h4 {
     max-width: none;
   }
 }
+
+
+/* BLOCO 4 — Padronização real de tipografia e contraste: Dashboard e catálogo */
+#main-viewport[data-view="dashboard"],
+#main-viewport[data-view="catalogo"] {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="dashboard"] .page-display,
+#main-viewport[data-view="catalogo"] .page-heading {
+  color: #19263A;
+  font-size: 28px;
+  line-height: 1.25;
+}
+#main-viewport[data-view="dashboard"] .page-subtitle,
+#main-viewport[data-view="catalogo"] .page-subtitle {
+  color: #64748B;
+  font-size: 15px;
+  line-height: 1.55;
+}
+#main-viewport[data-view="dashboard"] .kpi-card,
+#main-viewport[data-view="catalogo"] .surface-card {
+  background: #FFFFFF;
+  color: #19263A;
+}
+#main-viewport[data-view="dashboard"] .kpi-label,
+#main-viewport[data-view="dashboard"] .kpi-meta {
+  color: #64748B;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="dashboard"] .kpi-value {
+  color: #19263A;
+  font-size: 28px;
+  line-height: 1.25;
+}
+#main-viewport[data-view="dashboard"] .kpi-value.positive { color: #16845D; }
+#main-viewport[data-view="dashboard"] .kpi-value.warning { color: #B45309; }
+#main-viewport[data-view="dashboard"] .card-title,
+#main-viewport[data-view="catalogo"] .card-title {
+  color: #19263A;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+#main-viewport[data-view="dashboard"] .card-subtitle,
+#main-viewport[data-view="catalogo"] .card-subtitle {
+  color: #64748B;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#main-viewport[data-view="dashboard"] .data-table,
+#main-viewport[data-view="catalogo"] .data-table {
+  font-size: 14px;
+}
+#main-viewport[data-view="dashboard"] .data-table th,
+#main-viewport[data-view="catalogo"] .data-table th {
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 600;
+}
+#main-viewport[data-view="dashboard"] .data-table td,
+#main-viewport[data-view="catalogo"] .data-table td {
+  color: #19263A;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="dashboard"] .data-table td .mono {
+  color: #64748B !important;
+  font-size: 12px;
+}
+#main-viewport[data-view="catalogo"] #cat-list-region td div[style*="font-size"] {
+  color: #64748B !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+#main-viewport[data-view="catalogo"] #cat-list-region td div[style*="font-weight:600"] {
+  color: #19263A !important;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="dashboard"] .insights-list .insight-row {
+  background: #101827;
+  color: #F1F5F9;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+#main-viewport[data-view="dashboard"] .insights-list .insight-title {
+  color: #F1F5F9;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#main-viewport[data-view="dashboard"] .insights-list .insight-desc {
+  color: #CBD5E1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#main-viewport[data-view="dashboard"] .insights-list .status-label {
+  font-size: 13px;
+  white-space: nowrap;
+}
+#main-viewport[data-view="dashboard"] #dash-insights-content > div > p {
+  color: #64748B !important;
+  font-size: 16px !important;
+  line-height: 1.6;
+}
+#main-viewport[data-view="dashboard"] .nilo-spotlight {
+  color: #19263A;
+}
+#main-viewport[data-view="dashboard"] .notice-bar-text {
+  font-size: 14px;
+}
+#main-viewport[data-view="dashboard"] .notice-bar-sub {
+  color: #64748B;
+  font-size: 13px;
+}
+#main-viewport[data-view="catalogo"] .field-input,
+#main-viewport[data-view="catalogo"] .field-select {
+  color: #19263A;
+  font-size: 15px;
+  min-height: 44px;
+}
+#main-viewport[data-view="catalogo"] .field-label,
+#main-viewport[data-view="dashboard"] .field-label {
+  color: #19263A;
+  font-size: 14px;
+}
+@media (max-width: 680px) {
+  #main-viewport[data-view="dashboard"] .page-display,
+  #main-viewport[data-view="catalogo"] .page-heading { font-size: 24px; }
+  #main-viewport[data-view="dashboard"] .data-table td,
+  #main-viewport[data-view="catalogo"] .data-table td { font-size: 13px; }
+  #main-viewport[data-view="dashboard"] .insights-list .insight-desc { font-size: 13px; }
+}
