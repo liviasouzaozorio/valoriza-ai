@@ -4053,3 +4053,87 @@ h1, h2, h3, h4 {
   #main-viewport[data-view="catalogo"] .data-table td { font-size: 13px; }
   #main-viewport[data-view="dashboard"] .insights-list .insight-desc { font-size: 13px; }
 }
+
+
+/* BLOCO 4.2 — Contraste dos stepper e alinhamento da Simulação rápida */
+#main-viewport[data-view="precificacao"] .wizard-step,
+#main-viewport[data-view="precificacao"] .wizard-step-label {
+  color: #475569 !important;
+}
+#main-viewport[data-view="precificacao"] .wizard-step.active,
+#main-viewport[data-view="precificacao"] .wizard-step.active .wizard-step-label {
+  color: #19263A !important;
+}
+#main-viewport[data-view="precificacao"] .wizard-step.completed,
+#main-viewport[data-view="precificacao"] .wizard-step.completed .wizard-step-label {
+  color: #166B50 !important;
+}
+#main-viewport[data-view="precificacao"] .wizard-step:disabled,
+#main-viewport[data-view="precificacao"] .wizard-step:disabled .wizard-step-label {
+  color: #64748B !important;
+  opacity: 1;
+}
+#main-viewport[data-view="precificacao"] .wizard-step-num {
+  color: inherit;
+}
+#main-viewport[data-view="precificacao"] .wizard-step.active .wizard-step-num,
+#main-viewport[data-view="precificacao"] .wizard-step.completed .wizard-step-num {
+  color: #FFFFFF !important;
+}
+#main-viewport[data-view="simulacao"] > .grid-2 {
+  align-items: stretch;
+}
+#main-viewport[data-view="simulacao"] > .grid-2 > .surface-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+#main-viewport[data-view="simulacao"] #sim-result-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#main-viewport[data-view="simulacao"] #sim-result-panel .empty-state {
+  width: 100%;
+  box-sizing: border-box;
+}
+#main-viewport[data-view="simulacao"] .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 16px;
+  row-gap: 18px;
+}
+#main-viewport[data-view="simulacao"] .form-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#main-viewport[data-view="simulacao"] .field-label {
+  min-height: 42px;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.45;
+  font-size: 14px !important;
+  overflow-wrap: anywhere;
+}
+#main-viewport[data-view="simulacao"] .field-info {
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+#main-viewport[data-view="simulacao"] .field-input,
+#main-viewport[data-view="simulacao"] .field-select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  font-size: 15px !important;
+}
+@media (max-width: 760px) {
+  #main-viewport[data-view="simulacao"] .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #main-viewport[data-view="simulacao"] .field-label {
+    min-height: auto;
+  }
+}
