@@ -3314,3 +3314,17 @@ body {
  #main-viewport[data-view="analises"] .analysis-cost-breakdown {grid-template-columns:1fr;gap:16px;}
  #main-viewport[data-view="analises"] .analysis-cost-donut-wrap {max-width:220px;margin:0 auto;}
 }
+
+/* Bloco 2 — presença e legibilidade do gráfico principal */
+#main-viewport[data-view="analises"] .analysis-evolution-svg {
+    max-height: 400px;
+}
+#main-viewport[data-view="analises"] .analysis-evolution-legend .chart-legend-entry {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:12px;
+}
+#main-viewport[data-view="analises"] .analysis-evolution-note {
+    max-width:75ch;
+}
