@@ -3674,3 +3674,90 @@ h1, h2, h3, h4 {
     gap: 8px;
   }
 }
+
+
+/* BLOCO 3.3 — Análises, indicadores e gráficos */
+#main-viewport[data-view="analises"] .analysis-summary-label {
+  font-size: 14px;
+  line-height: 1.45;
+}
+#main-viewport[data-view="analises"] .analysis-summary-caption {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="analises"] .analysis-summary-value {
+  line-height: 1.25;
+}
+#main-viewport[data-view="analises"] .analysis-cost-legend-name,
+#main-viewport[data-view="analises"] .analysis-margin-item-name {
+  color: #F1F5F9;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#main-viewport[data-view="analises"] .analysis-cost-legend-detail,
+#main-viewport[data-view="analises"] .analysis-margin-series-label {
+  font-size: 13px;
+  line-height: 1.45;
+}
+#main-viewport[data-view="analises"] .analysis-margin-series-label strong {
+  color: #F1F5F9;
+}
+#main-viewport[data-view="analises"] .analysis-margin-scale {
+  font-size: 12px;
+}
+#main-viewport[data-view="analises"] .analysis-cost-breakdown-note,
+#main-viewport[data-view="analises"] .analysis-margin-note,
+#main-viewport[data-view="analises"] .analysis-evolution-note {
+  font-size: 13px;
+  line-height: 1.6;
+}
+#main-viewport[data-view="analises"] .analysis-evolution-legend .chart-legend-entry,
+#main-viewport[data-view="analises"] .analysis-margin-legend .chart-legend-entry {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="analises"] .analysis-evolution-svg text {
+  font-size: 12px !important;
+}
+#main-viewport[data-view="analises"] .analysis-evolution-svg text[fill="#A8B5C7"] {
+  fill: #CBD5E1 !important;
+}
+#main-viewport[data-view="analises"] .analysis-history-intro {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="analises"] .analysis-history-table th {
+  font-size: 13px;
+  color: #CBD5E1;
+}
+#main-viewport[data-view="analises"] .analysis-history-table td,
+#main-viewport[data-view="analises"] .analysis-history-table td.num {
+  font-size: 14px;
+}
+#main-viewport[data-view="analises"] .analysis-history-version {
+  font-size: 12px;
+}
+#main-viewport[data-view="analises"] .analysis-history-table td {
+  color: #F1F5F9;
+}
+#main-viewport[data-view="analises"] .analysis-history-table .analysis-history-latest td {
+  color: #F1F5F9;
+}
+@media (max-width: 680px) {
+  #main-viewport[data-view="analises"] .analysis-summary-label {
+    font-size: 13px;
+  }
+  #main-viewport[data-view="analises"] .analysis-summary-value {
+    font-size: 20px;
+  }
+  #main-viewport[data-view="analises"] .analysis-summary-caption {
+    font-size: 12px;
+  }
+  #main-viewport[data-view="analises"] .analysis-evolution-legend .chart-legend-entry,
+  #main-viewport[data-view="analises"] .analysis-margin-legend .chart-legend-entry {
+    font-size: 12px;
+  }
+  #main-viewport[data-view="analises"] .analysis-history-table td {
+    font-size: 13px;
+  }
+}
