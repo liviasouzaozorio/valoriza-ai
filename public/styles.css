@@ -3761,3 +3761,158 @@ h1, h2, h3, h4 {
     font-size: 13px;
   }
 }
+
+
+/* BLOCO 3.4 — Histórico, negócio, conta, configurações, consultor e overlays */
+#main-viewport[data-view="historico"] .data-table td,
+#main-viewport[data-view="negocio"] .surface-card,
+#main-viewport[data-view="conta"] .surface-card,
+#main-viewport[data-view="configuracoes"] .surface-card,
+#main-viewport[data-view="consultor"] .surface-card {
+  color: var(--text-primary);
+}
+#main-viewport[data-view="historico"] .data-table th {
+  color: #64748B;
+  font-size: 13px;
+}
+#main-viewport[data-view="historico"] .data-table td {
+  font-size: 14px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="historico"] .toolbar-group {
+  gap: 12px;
+}
+#main-viewport[data-view="historico"] .field-input,
+#main-viewport[data-view="historico"] .field-select {
+  min-height: 44px;
+  color: var(--text-primary);
+}
+#main-viewport[data-view="negocio"] .field-label,
+#main-viewport[data-view="configuracoes"] .field-label {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#main-viewport[data-view="negocio"] .field-help,
+#main-viewport[data-view="negocio"] .sector-option-desc,
+#main-viewport[data-view="configuracoes"] .card-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#main-viewport[data-view="negocio"] .field-input,
+#main-viewport[data-view="negocio"] .field-select,
+#main-viewport[data-view="negocio"] .field-textarea,
+#main-viewport[data-view="configuracoes"] .field-input {
+  color: var(--text-primary);
+  min-height: 44px;
+}
+#main-viewport[data-view="negocio"] .sector-option-title {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+#main-viewport[data-view="negocio"] .sector-option.active {
+  border-color: #3986D8;
+  background: #EAF2FC;
+}
+#main-viewport[data-view="conta"] .account-summary,
+#main-viewport[data-view="conta"] .account-details {
+  color: var(--text-primary);
+}
+#main-viewport[data-view="conta"] .account-detail-row span {
+  color: var(--text-secondary);
+}
+#main-viewport[data-view="conta"] .account-detail-row strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+#main-viewport[data-view="consultor"] .chat-bubble {
+  font-size: 15px;
+  line-height: 1.65;
+}
+#main-viewport[data-view="consultor"] .chat-bubble.assistant {
+  color: var(--text-primary);
+}
+#main-viewport[data-view="consultor"] .chat-bubble.user {
+  color: #FFFFFF;
+}
+#main-viewport[data-view="consultor"] .chat-composer input,
+#main-viewport[data-view="consultor"] .chat-composer textarea {
+  font-size: 16px;
+}
+.modal-panel {
+  color: var(--text-primary);
+}
+.modal-title {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.modal-body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.modal-body .kv-key,
+.modal-body .field-help,
+.modal-body .empty-state-desc {
+  color: var(--text-secondary);
+}
+.modal-body .kv-val {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.modal-body .field-label {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.modal-body .field-input,
+.modal-body .field-select,
+.modal-body .field-textarea {
+  font-size: 16px;
+  min-height: 44px;
+}
+.toast {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #F1F5F9;
+  padding: 14px 16px;
+}
+.toast-region {
+  max-width: min(380px, calc(100vw - 28px));
+}
+.nilo-panel-content .chat-bubble {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.nilo-panel-content .chat-bubble.assistant {
+  color: var(--text-primary);
+}
+.nilo-panel-content .chat-bubble.user {
+  color: #FFFFFF;
+}
+@media (max-width: 680px) {
+  #main-viewport[data-view="historico"] .toolbar-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #main-viewport[data-view="historico"] .toolbar-group .field-input,
+  #main-viewport[data-view="historico"] .toolbar-group .field-select {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #main-viewport[data-view="historico"] .data-table td {
+    font-size: 13px;
+  }
+  .modal-panel {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+  }
+  .modal-body {
+    padding: 18px;
+  }
+  .toast-region {
+    right: 14px;
+    left: 14px;
+    bottom: 14px;
+    max-width: none;
+  }
+}
