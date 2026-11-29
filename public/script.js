@@ -3787,8 +3787,9 @@
                             <p class="card-subtitle">Registros do escopo selecionado; compare versões do mesmo item.</p>
                         </div>
                     </div>
-                    <div class="table-wrap">
-                        <table class="data-table">
+                    <div class="analysis-history-intro"><span>Exibindo até 8 registros recentes</span><span>Valores por versão, sem alterações no histórico</span></div>
+                    <div class="table-wrap analysis-history-wrap" tabindex="0" aria-label="Tabela de histórico. Role horizontalmente para ver todas as colunas.">
+                        <table class="data-table analysis-history-table">
                             <thead>
                                 <tr>
                                     <th>Item / Versão</th>
@@ -3802,8 +3803,8 @@
                             </thead>
                             <tbody>
                                 ${[...ordered].reverse().slice(0, 8).map(p => `
-                                    <tr>
-                                        <td>${Formatter.escapeHtml(p.itemNome)} <span class="mono" style="color:var(--color-silver);">V${p.versao}</span></td>
+                                    <tr class="${ordered.indexOf(p) === ordered.length - 1 ? 'analysis-history-latest' : ''}">
+                                        <td><span class="analysis-history-item">${Formatter.escapeHtml(p.itemNome)}</span><span class="analysis-history-version">V${p.versao}</span></td>
                                         <td>${Formatter.dateTime(p.criadoEm)}</td>
                                         <td class="num">${Formatter.brl(p.custoTotal)}</td>
                                         <td class="num" style="color:var(--color-emerald);">${Formatter.brl(p.precoSugerido)}</td>
